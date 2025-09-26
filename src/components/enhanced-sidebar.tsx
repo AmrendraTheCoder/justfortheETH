@@ -444,24 +444,16 @@ const EnhancedSidebar = memo(function EnhancedSidebar() {
   }, []);
 
   useEffect(() => {
-    const getUser = async () => {
-      const {
-        data: { user },
-      } = await createClient().auth.getUser();
-      setUser(user);
+    // BYPASS: Skip user authentication temporarily
+    const mockUser = {
+      id: "bypass-user-id",
+      email: "bypass@example.com",
+      user_metadata: { full_name: "Bypass User" },
     };
 
-    getUser();
-
-    // Listen for auth changes
-    const {
-      data: { subscription },
-    } = createClient().auth.onAuthStateChange((event, session) => {
-      setUser(session?.user || null);
-    });
-
-    return () => subscription.unsubscribe();
-  }, [createClient().auth]);
+    console.log("Sidebar authentication bypassed");
+    setUser(mockUser);
+  }, []);
 
   // Prevent hydration issues
   if (!mounted) {

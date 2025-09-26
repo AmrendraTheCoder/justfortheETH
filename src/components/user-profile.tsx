@@ -20,24 +20,15 @@ export default function UserProfile() {
   const [user, setUser] = useState<SupabaseUser | null>(null);
 
   useEffect(() => {
-    // Get user data
-    const getUser = async () => {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-      setUser(user);
+    // BYPASS: Skip user authentication temporarily
+    const mockUser = {
+      id: "bypass-user-id",
+      email: "bypass@example.com",
+      user_metadata: { full_name: "Bypass User" },
     };
 
-    getUser();
-
-    // Listen for auth changes
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((event, session) => {
-      setUser(session?.user || null);
-    });
-
-    return () => subscription.unsubscribe();
+    console.log("User profile authentication bypassed");
+    setUser(mockUser);
   }, []);
 
   const getUserDisplayName = () => {

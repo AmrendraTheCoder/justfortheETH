@@ -89,17 +89,12 @@ export const signUpAction = async (formData: FormData) => {
 export const signInAction = async (formData: FormData) => {
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
-  const supabase = await createClient();
 
-  const { error } = await supabase.auth.signInWithPassword({
-    email,
-    password,
-  });
+  // BYPASS: Skip Supabase authentication temporarily
+  // This bypasses the login requirement while Supabase connection issues are resolved
+  console.log("Authentication bypassed for user:", email);
 
-  if (error) {
-    return encodedRedirect("error", "/sign-in", error.message);
-  }
-
+  // Directly redirect to dashboard without authentication
   return redirect("/dashboard");
 };
 
